@@ -1,0 +1,1 @@
+import"./dom-B6hSmQYn.js";import{o as e,t}from"./layout-Dx1LUFHh.js";import{x as n}from"./cart-C7SmPydj.js";import{n as r}from"./ui-CceDgGaq.js";e(),n.length?t(`#rev`).innerHTML=n.map(e=>`<blockquote><p>${r(e.text)}</p><footer>${r(e.name)}${e.model?` · ${r(e.model)}`:``}${e.date?` · ${r(e.date)}`:``}</footer></blockquote>`).join(``):t(`#rev-empty`).hidden=!1;

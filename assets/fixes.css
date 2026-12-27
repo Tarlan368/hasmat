@@ -1,0 +1,140 @@
+/* Исправления поверх исходных стилей: крупный текст кнопок, iPhone, планшеты. */
+
+/* ---------- крупнее и заметнее текст на кнопках ---------- */
+.btn{font-size:1.08rem;font-weight:600;min-height:54px}
+.btn-sm{font-size:1rem;min-height:46px}
+.link{font-size:1.04rem}
+.chip,.fab .chips button{font-size:1.02rem;min-height:46px}
+.shop-btn{font-size:1.04rem}
+.hdr .top-nav,.hdr .dd-btn{font-size:1rem}
+.cart-link{font-size:1rem}
+.hdr-util{font-size:.88rem}
+.hdr-util span,.hdr-util a{white-space:nowrap}
+.lang a,.hdr-util .lang a,.cfg-head .lang a{font-size:.84rem;height:30px;min-width:2.7rem}
+.hdr-util .lang a{height:26px}
+.hdr-util .hdr-row{height:38px}
+.mcard-add{min-height:46px;white-space:nowrap}
+.quiz-opt{font-size:1.15rem;min-height:60px}
+.quiz-back{font-size:1.05rem;min-height:46px}
+.way-go{font-size:1.05rem}
+.toolbar button{font-size:.96rem;min-height:44px}
+.steps button{font-size:.82rem}
+.size-n,.size-p,.row-n,.card-n,.card-p,.pat-t{font-size:.92rem}
+.fp b{font-size:.94rem}.fp small{font-size:.84rem}
+.cfg-back{font-size:1rem;height:44px}
+.cfg-nav a{font-size:.96rem}
+.cart-acts{font-size:1rem}
+.stepper button{width:44px;height:44px}
+.foot-col a,.foot-legal{font-size:.96rem}
+.foot-col a{padding:.2rem 0}
+.crumbs{font-size:.92rem}
+html:lang(kk) .steps button{font-size:.76rem}
+
+/* ---------- кнопка «Назад» на внутренних страницах ---------- */
+.back-btn{display:inline-flex;align-items:center;gap:.35rem;min-height:46px;margin:0 0 1rem;padding:0 1.1rem 0 .7rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:1.02rem;font-weight:600;cursor:pointer}
+.back-btn:hover{border-color:var(--bordo);color:var(--bordo)}
+.inside-top .back-btn,.about-hero .back-btn{background:#ffffff14;border-color:#ffffff4d;color:#fff}
+
+/* ---------- iPhone ---------- */
+button,a,label,select,summary,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* поля мельче 16px заставляют Safari приближать страницу при нажатии */
+input:not([type=range]):not([type=checkbox]),select,textarea{font-size:max(16px,1em)!important}
+input,textarea,select,button{-webkit-appearance:none;appearance:none;border-radius:0}
+input[type=range]{-webkit-appearance:auto;appearance:auto}
+input[type=checkbox]{-webkit-appearance:auto;appearance:auto}
+select{padding-right:1.8rem!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23777' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right .6rem center!important}
+.cart-form input,.cart-form select,.cart-form textarea,.cc-sel,.size-inputs input{border-radius:10px}
+dialog:not([open]){display:none}
+html{overflow-x:clip}
+@supports not (overflow:clip){body:not(.cfg-page){overflow-x:hidden}}
+@supports not (height:100svh){
+  .hero{height:calc(100vh - var(--hdr) - 34px)}
+  .about-hero{min-height:78vh}
+  .xp-pin{height:100vh}
+  .cfg-page{height:100vh;height:-webkit-fill-available}
+  .sheet{max-height:calc(100vh - 2rem)}
+}
+@media (hover:none){
+  @view-transition{navigation:none}
+  .tabbar,.toolbar,.order::backdrop,.sheet::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .tabbar{background:var(--surface)}
+  .toolbar{background:var(--surface)}
+}
+.order,.sheet{max-height:calc(100dvh - 1.5rem);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ptable-wrap,.cmp-wrap,.cmp-cards{-webkit-overflow-scrolling:touch}
+
+/* ---------- ноутбук и планшет: шапка без наложений ---------- */
+@media (max-width:1439px){
+  .hdr .top-nav{display:none}
+  .hdr .burger{display:block}
+  .menu{z-index:25}
+  .menu-in{padding-top:2rem;max-width:760px;margin:0 auto}
+}
+@media (min-width:761px) and (max-width:1439px){
+  .menu{top:calc(var(--hdr) + 38px)}
+  .hdr{z-index:26}
+}
+@media (max-width:1180px){.util-links{display:none}}
+@media (min-width:761px) and (max-width:1024px){
+  .mgrid,.ways-grid,.care-grid,.guide-more{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sec-head{grid-template-columns:1fr}
+}
+
+/* ---------- конструктор на планшете стоя ---------- */
+@media (max-width:1440px){.cfg-title{visibility:hidden}}
+.menu-in .lang-menu{justify-self:start}
+.menu-in .lang-menu a{font-family:var(--sans);font-size:.95rem;font-weight:700;height:40px;min-width:3.4rem;padding:0 .6rem;line-height:1}
+@media (min-width:901px){.steps .t{letter-spacing:-.02em}}
+@media (max-width:1100px) and (min-width:901px){.cfg{grid-template-columns:minmax(0,1fr) 400px}.cfg-actions{gap:.8rem}}
+
+/* ---------- телефон ---------- */
+@media (max-width:900px){
+  .steps [aria-current=step]{font-size:.95rem}
+  .steps button{min-height:40px}
+  .cfg-back{height:44px;padding:0 .8rem 0 .4rem}
+  .cfg-back span{display:inline}
+  .cfg-actions{gap:.5rem}
+  .cfg-head{gap:.5rem;padding:0 .7rem}
+  .cfg-head .lang a{font-size:.78rem;height:34px;min-width:2.3rem;padding:0 .2rem}
+  .cfg-head .cart-link{height:44px}
+  .cfg-actions .btn[data-ar]{display:none}
+  .zoom button{width:44px;height:44px}
+}
+@media (max-width:760px){
+  .hdr .burger{display:none}
+  .hero::after{background:linear-gradient(#07122b00 25%,#07122bb3 60%,#07122bf0 100%)}
+  .hdr .shop-btn{height:44px}
+  .lang-mob a{font-size:.8rem;height:36px;min-width:2.4rem}
+  .tabbar{height:calc(68px + env(safe-area-inset-bottom))}
+  .tabbar a,.tabbar button{font-size:.8rem;font-weight:600}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  body.cfg-page{padding-bottom:0}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 2rem);text-align:center}
+  .hero{height:auto;min-height:calc(100vh - var(--hdr) - 68px);min-height:calc(100svh - var(--hdr) - 68px);display:flex;flex-direction:column;justify-content:flex-end}
+  .hero-copy,.hero-facts{position:relative;left:auto;right:auto;bottom:auto;margin-left:var(--pad);margin-right:var(--pad)}
+  .hero-copy{padding-top:9rem;padding-bottom:1.6rem}
+  .hero-cta{gap:1rem 1.6rem}
+  .hero-facts{font-size:.9rem}
+  .page-head h1,.model-buy h1{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+  .model-ctas .btn,.rec-btns .btn,.cart-empty .btn,.sum-actions .btn{width:100%}
+  .filters .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*var(--pad));padding:2px var(--pad);max-width:100vw;scrollbar-width:none}
+  .filters .chips::-webkit-scrollbar{display:none}
+  .filters{display:grid;gap:.8rem}
+  .filters .chip{flex:none}
+  .quiz{min-height:0}
+  .firm{grid-template-columns:1fr auto}
+  .firm-bar{grid-column:1/-1;grid-row:2;margin:.4rem 6px}
+}
+@media (max-width:400px){
+  .hdr .hdr-row{gap:.45rem}
+  .hdr .logo-mark{height:30px}.hdr .logo-word{height:12px}
+  .hdr .shop-btn{padding:0 .6rem}
+  .lang-mob a{min-width:2.1rem;font-size:.76rem;padding:0 .15rem}
+}
+@media (max-width:350px){.tabbar a span:not(.cart-n),.tabbar button span{font-size:.75rem;white-space:nowrap;letter-spacing:-.02em}.hdr .shop-btn{display:none}}
+/* телефон лёжа */
+@media (max-height:500px) and (max-width:950px) and (orientation:landscape){
+  .cfg{grid-template-columns:minmax(0,1fr) minmax(320px,46%);grid-template-rows:1fr}
+  .stage-firm{display:none}
+  .hero-copy{padding-top:3rem}
+}

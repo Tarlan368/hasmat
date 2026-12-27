@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-root="../" data-rel="configurator.html">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mattress configurator — HASMAT</title>
+  <meta name="description" content="Build a mattress in 3D: base, firmness, size, fabric, piping color and embroidery. The price is calculated instantly." />
+  <meta name="theme-color" content="#edf1f8" />
+  <link rel="icon" href="../brand/icon.png" type="image/png" />
+  <script defer src="../assets/boot.js"></script>
+  <script defer src="../data/shop.js"></script>
+  <script defer src="../assets/dict.en.js"></script>
+  <script type="module" crossorigin src="../assets/dom-B6hSmQYn.js"></script>
+  <script type="module" crossorigin src="../assets/cart-C7SmPydj.js"></script>
+  <script type="module" crossorigin src="../assets/mattress-C0x5DL91.js"></script>
+  <script type="module" crossorigin src="../assets/ui-CceDgGaq.js"></script>
+  <script type="module" crossorigin src="../assets/compare-Bv9FJbq1.js"></script>
+  <script type="module" crossorigin src="../assets/configurator-mfblyc6L.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/cart-DpWdwmi7.css">
+  <link rel="stylesheet" crossorigin href="../assets/configurator-9sMs0ISf.css">
+  <link rel="stylesheet" href="../assets/fixes.css">
+</head>
+<body class="cfg-page">
+  <header class="cfg-head">
+    <div class="cfg-home">
+      <a class="cfg-back" href="./index.html" data-back-nav aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a>
+      <a class="logo" href="./index.html" aria-label="HASMAT — home page"><img class="logo-mark" src="../brand/mark.png" alt="" width="77" height="64" /><img class="logo-word" src="../brand/word.png" alt="HASMAT" width="484" height="64" /></a>
+    </div>
+    <div class="cfg-title"><strong id="model-title">Elite</strong><span id="model-sub">Spring, 20 cm</span></div>
+    <nav class="cfg-nav" aria-label="Sections"><a href="./podbor.html">Mattress finder</a><a href="./calculator.html">Calculator</a><a href="./catalog.html">Shop</a></nav>
+    <div class="cfg-actions">
+      <button class="link" id="t-compare" type="button">Compare models</button>
+      <button class="link" id="share" type="button">Share</button>
+      <button class="link" id="snap" type="button">Snapshot</button>
+      <button class="btn btn-line btn-sm" data-ar type="button"><span class="ar-long">In your room</span> <span class="ar-tag">AR</span></button>
+      <span id="lang-slot"></span>
+      <a class="cart-link" href="./cart.html" aria-label="Cart"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.2 11h11.3L21 7H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></svg><span class="cart-n" data-cart-count hidden></span></a>
+    </div>
+  </header>
+
+  <main class="cfg">
+    <section class="stage" aria-label="3D mattress model">
+      <canvas id="cfg-canvas" aria-label="Mattress in 3D. Drag to rotate, scroll to zoom." tabindex="0"></canvas>
+      <svg class="dims" id="dims" aria-hidden="true"></svg>
+      <div class="dim-label" id="dim-w"></div>
+      <div class="dim-label" id="dim-l"></div>
+      <div class="dim-label" id="dim-h"></div>
+      <div class="hover-tip" id="tip" hidden></div>
+      <div class="stage-firm" id="stage-firm"></div>
+      <p class="stage-hint" id="hint">Tap the fabric, piping or handles to change them. Drag to rotate.</p>
+      <p class="stage-cap" id="stage-cap" aria-hidden="true"></p>
+      <div class="loader" id="loader"><span></span>Assembling the mattress</div>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+        <button type="button" data-zoom="-1" aria-label="Zoom out">−</button>
+      </div>
+      <div class="toolbar" role="toolbar" aria-label="View">
+        <button type="button" data-view="hero" aria-pressed="true">3/4</button>
+        <button type="button" data-view="top" aria-pressed="false">Top</button>
+        <button type="button" data-view="side" aria-pressed="false">Side</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" id="t-cut" aria-pressed="false">Cross-section</button>
+        <button type="button" id="t-dims" aria-pressed="true">Sizes</button>
+        <button type="button" id="t-flip" aria-pressed="false" hidden>Flip</button>
+        <button type="button" id="t-spin" aria-pressed="false">Rotate</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" id="t-room" aria-pressed="true">Studio</button>
+        <button type="button" class="t-ar" data-ar>AR</button>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Mattress options">
+      <nav class="steps" id="steps" aria-label="Configurator steps"></nav>
+      <div class="step-body" id="step-body" tabindex="-1"></div>
+      <footer class="panel-foot">
+        <div class="price-box">
+          <span class="price" id="price" aria-live="polite">—</span>
+          <span class="price-sub" id="price-sub"></span>
+        </div>
+        <div class="foot-btns">
+          <button class="btn btn-line" id="prev" type="button" aria-label="Back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></button>
+          <button class="btn btn-dark" id="next" type="button">Next</button>
+        </div>
+      </footer>
+    </aside>
+  </main>
+
+  <dialog class="order" id="order" aria-labelledby="order-h">
+    <form method="dialog" id="order-form">
+      <button class="order-x" value="cancel" aria-label="Close" formnovalidate>×</button>
+      <h2 id="order-h">Checkout</h2>
+      <p class="order-lead">A manager will receive the configuration on WhatsApp and confirm the sizes and lead time.</p>
+      <div class="order-sum" id="order-sum"></div>
+      <label>Name<input name="name" required autocomplete="name" placeholder="How should we address you" /></label>
+      <label>Phone<input name="phone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 7__ ___ __ __" pattern="[+0-9 ()\-]{10,}" /></label>
+      <label>Comment<textarea name="note" rows="2" placeholder="Floor, convenient delivery time"></textarea></label>
+      <button class="btn btn-bordo" value="send" type="submit">Send order on WhatsApp</button>
+      <p class="order-fine">Payment after agreement with the manager. Instalments available.</p>
+    </form>
+  </dialog>
+
+  <dialog class="order cart-sheet" id="cart-sheet" aria-labelledby="cart-sheet-h">
+    <div class="cart-sheet-in">
+      <button class="order-x" type="button" data-close aria-label="Close">×</button>
+      <h2 id="cart-sheet-h">Added to cart</h2>
+      <p class="order-lead" id="cart-sheet-t"></p>
+      <div class="sum-actions">
+        <a class="btn btn-bordo" href="./cart.html">Go to cart</a>
+        <button class="btn btn-line" type="button" data-close>Build another one</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="compare" aria-labelledby="compare-h">
+    <div class="sheet-in">
+      <button class="sheet-x" type="button" aria-label="Close">×</button>
+      <h2 id="compare-h">Compare models</h2>
+      <p class="meta">The first column is your current build. Any column can be swapped.</p>
+      <div id="compare-body"></div>
+    </div>
+  </dialog>
+
+</body>
+</html>

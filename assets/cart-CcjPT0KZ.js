@@ -1,0 +1,17 @@
+import{n as e}from"./dom-B6hSmQYn.js";import{a as t,i as n,o as r,t as i}from"./layout-Dx1LUFHh.js";import{a,f as o,i as s,l as c,m as l,o as u,r as d,s as f}from"./cart-C7SmPydj.js";import{a as p,n as m,o as h}from"./ui-CceDgGaq.js";import{r as g}from"./models-BOo3_GFv.js";r();var _=i(`#cart-list`),v=i(`#cart-form`);function y(){let e=d();i(`#cart-side`).hidden=!e.length,e.length?(_.innerHTML=e.map(e=>{let r=a(e),i=g(e.cfg.model);return`<article class="cart-item">
+      <a class="cart-art" href="${t(e.cfg)}" aria-label="Открыть в конструкторе">${i?`<img src="${n}media/models/${i.slug}.jpg" alt="" width="240" height="170" loading="lazy" />`:p(r.r.layers,{w:120,h:50})}</a>
+      <div class="cart-info">
+        <h3>${m(r.title)}</h3>
+        <p class="cart-sub">${m(r.sub)}</p>
+        <p class="cart-desc">${m(r.text)}</p>
+        <div class="cart-acts"><a class="link" href="${t(e.cfg)}">Изменить в 3D</a><button type="button" class="link" data-del="${m(e.id)}">Удалить</button></div>
+      </div>
+      <div class="cart-qty">
+        <span class="stepper"><button type="button" data-q="${m(e.id)}" data-d="-1" aria-label="Меньше">−</button><output>${e.qty}</output><button type="button" data-q="${m(e.id)}" data-d="1" aria-label="Больше">+</button></span>
+        <b class="cart-price">${c(r.unit*e.qty)}</b>${e.qty>1?`<small>${c(r.unit)} за шт</small>`:``}
+      </div>
+    </article>`}).join(``)+`<button type="button" class="link cart-clear" data-clear>Очистить корзину</button>`,x()):_.innerHTML=`<div class="cart-empty"><h2>В корзине пока пусто</h2><p>Выберите модель в магазине или соберите свой матрас в 3D.</p>
+      <div class="hero-cta"><a class="btn btn-bordo" href="catalog.html">В магазин</a><a class="btn btn-line" href="configurator.html">Собрать в 3D</a></div></div>`}function b(){let e=d(),t=e.reduce((e,t)=>e+a(t).unit*t.qty,0),n=l.find(e=>e.id===v.city.value)||l[0];return{items:e,goods:t,city:n,total:t+(n.price||0),n:e.reduce((e,t)=>e+t.qty,0)}}function x(){let e=b();i(`#cart-sum`).innerHTML=`<li><span>Товары, ${e.n} шт</span><b>${c(e.goods)}</b></li>
+    <li><span>Доставка: ${m(e.city.name)}</span><b>${e.city.price===null?`по запросу`:e.city.price?c(e.city.price):`бесплатно`}</b></li>
+    <li class="cart-total"><span>Итого</span><b>${c(e.total)}</b></li>`}_.addEventListener(`click`,t=>{let n=t.target.closest(`button`);if(n){if(n.dataset.q){let e=d().find(e=>e.id===n.dataset.q);f(e.id,e.qty+ +n.dataset.d)}n.dataset.del&&u(n.dataset.del),`clear`in n.dataset&&confirm(e(`Очистить корзину?`))&&s(),y()}}),v.city.addEventListener(`change`,x),v.addEventListener(`submit`,e=>{e.preventDefault();let t=b(),n=[`Здравствуйте! Хочу оформить заказ с сайта:`,...t.items.map((e,t)=>{let n=a(e);return`${t+1}. ${n.title} — ${n.text}. ${e.qty} шт × ${c(n.unit)} = ${c(n.unit*e.qty)}`}),`Товары: ${c(t.goods)}`,`Доставка: ${t.city.name}${t.city.price?` — ${c(t.city.price)}`:t.city.price===0?` — бесплатно`:` — по запросу`}`,`Итого: ${c(t.total)}`,``,`Имя: ${v.name.value}`,`Телефон: ${v.phone.value}`,v.note.value?`Комментарий: ${v.note.value}`:``].filter(e=>e!==``).join(`
+`);window.open(`https://wa.me/${o.whatsapp}?text=${encodeURIComponent(n)}`,`_blank`,`noopener`),h(`Открываем WhatsApp`)}),y();
