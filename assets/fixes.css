@@ -63,25 +63,45 @@ html{overflow-x:clip}
 .order,.sheet{max-height:calc(100dvh - 1.5rem);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .ptable-wrap,.cmp-wrap,.cmp-cards{-webkit-overflow-scrolling:touch}
 
-/* ---------- ноутбук и планшет: шапка без наложений ---------- */
-@media (max-width:1439px){
+/* ---------- шапка: на компьютере все кнопки на панели, меню только на планшете и телефоне ---------- */
+@media (max-width:1023px),(max-width:1439px) and (hover:none){
   .hdr .top-nav{display:none}
   .hdr .burger{display:block}
+  .util-links{display:none}
   .menu{z-index:25}
   .menu-in{padding-top:2rem;max-width:760px;margin:0 auto}
 }
-@media (min-width:761px) and (max-width:1439px){
+@media (min-width:761px) and (max-width:1023px),(min-width:761px) and (max-width:1439px) and (hover:none){
   .menu{top:calc(var(--hdr) + 38px)}
   .hdr{z-index:26}
 }
-@media (max-width:1180px){.util-links{display:none}}
+@media (min-width:1024px) and (max-width:1439px) and (hover:hover){
+  .hdr .top-nav{display:flex;gap:clamp(.8rem,1.5vw,1.4rem);margin-left:.2rem}
+  .hdr .top-nav a[href$="calculator.html"]{display:block}
+  .hdr .burger{display:none}
+  .util-links{display:flex}
+  .hdr .hdr-main .hdr-row{gap:1rem}
+  .hdr .top-cta{padding:0 1.1rem;font-size:1rem}
+}
+@media (min-width:1024px) and (max-width:1339px) and (hover:hover){
+  .cart-t{display:none}
+}
+@media (min-width:1024px) and (max-width:1239px) and (hover:hover){
+  .hdr .top-cta{display:none}
+  .cart-t{display:inline}
+  .hdr-util .hdr-row>span:first-child{display:none}
+}
+@media (min-width:1024px) and (max-width:1099px) and (hover:hover){
+  .cart-t{display:none}
+  .hdr .hdr-row{padding-left:1.5rem;padding-right:1.5rem}
+}
 @media (min-width:761px) and (max-width:1024px){
   .mgrid,.ways-grid,.care-grid,.guide-more{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sec-head{grid-template-columns:1fr}
 }
 
 /* ---------- конструктор на планшете стоя ---------- */
-@media (max-width:1440px){.cfg-title{visibility:hidden}}
+
 .menu-in .lang-menu{justify-self:start}
 .menu-in .lang-menu a{font-family:var(--sans);font-size:.95rem;font-weight:700;height:40px;min-width:3.4rem;padding:0 .6rem;line-height:1}
 @media (min-width:901px){.steps .t{letter-spacing:-.02em}}
@@ -138,3 +158,63 @@ html{overflow-x:clip}
   .stage-firm{display:none}
   .hero-copy{padding-top:3rem}
 }
+
+/* ---------- скорость: без размытия поверх 3D и без задержки при переходах ---------- */
+@view-transition{navigation:none}
+.toolbar,.tabbar,.sheet::backdrop,.order::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+.toolbar,.tabbar{background:var(--surface)}
+
+/* ---------- главный экран: текст не сливается с подушкой ---------- */
+.hero-copy h1{text-shadow:0 1px 3px #0000008c}
+.hero-lead,.hero-facts,.hero-cta .link{text-shadow:0 1px 3px #000000b3}
+.hero-lead{color:#f6f4ef}
+.hero-facts{color:#f6f4ef}
+@media (min-width:761px){
+  .hero-copy h1{font-size:clamp(2.9rem,5.5vw,6rem)}
+  .hero::after{background:linear-gradient(#07122b00 45%,#07122b8c 74%,#07122be6 100%),linear-gradient(90deg,#07122bd1 0%,#07122bb3 32%,#07122b66 52%,#07122b00 74%)}
+}
+@media (max-width:760px){
+  .hero::after{background:linear-gradient(#07122b00 12%,#07122b99 42%,#07122bd9 68%,#07122bf2 100%)}
+}
+/* ---------- конструктор: разделы видны на панели компьютера и не наезжают ---------- */
+.cfg-head .cart-link{flex:none;min-width:46px;justify-content:center}
+.cfg-head .cart-link svg{flex:none}
+@media (max-width:1700px){.cfg-title{display:none}}
+@media (min-width:901px) and (max-width:1700px){
+  .cfg-head{display:flex;gap:1rem;padding-left:1.4rem;padding-right:1.4rem}
+  .cfg-home{flex:none}
+  .cfg-actions{margin-left:auto;flex:none;gap:1rem}
+  .cfg-actions>*{flex:none}
+  .cfg-actions .link{font-size:.95rem}
+  .cfg-nav a{padding:0 .6rem}
+}
+@media (min-width:1024px) and (hover:hover){.cfg-nav{display:flex}}
+@media (min-width:901px) and (max-width:1500px){.cfg-head .ar-long{display:none}}
+@media (min-width:901px) and (max-width:1339px){#t-compare,#snap{display:none}.cfg-actions{gap:.7rem}.cfg-head{gap:.6rem}}
+@media (min-width:901px) and (max-width:1139px){.cfg-head .logo-word{display:none}.cfg-nav a{font-size:.92rem;padding:0 .4rem}}
+@media (min-width:901px) and (max-width:1099px){#share{display:none}}
+@media (min-width:761px){.hero-copy{bottom:clamp(6.6rem,14vh,8.6rem)}html:lang(kk) .hero-copy h1{font-size:clamp(2.7rem,4.5vw,5rem)}}
+
+/* страница конструктора не прокручивается целиком */
+body.cfg-page{position:fixed;inset:0;width:100%}
+
+@media (min-width:901px) and (max-width:1199px){
+  .cfg{grid-template-columns:minmax(0,1fr) 420px}
+  .panel,.panel>*{min-width:0;max-width:100%}
+  .steps{padding-left:.4rem;padding-right:.4rem}
+  .steps li{min-width:0}
+  .steps button{padding-left:.15rem;padding-right:.15rem;min-width:0;width:100%}
+  .steps .t{font-size:.72rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .foot-btns .btn{padding-left:1rem;padding-right:1rem;min-width:0}
+}
+@media (min-width:901px){
+  .panel,.panel>*{min-width:0;max-width:100%}
+  .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding-left:.5rem;padding-right:.5rem}
+  .steps>*{min-width:0}
+  .steps button{flex-direction:column;justify-content:start;text-align:center;gap:.25rem;padding:.45rem .1rem;min-width:0;width:100%}
+  .steps .t{font-size:.8rem;line-height:1.15;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .foot-btns{min-width:0}
+}
+@media (min-width:901px) and (max-width:1199px){.foot-btns #next{min-width:0}.foot-btns .btn{padding-left:1rem;padding-right:1rem}.steps .t{font-size:.74rem}}
+html:lang(kk) .foot-btns #next{min-width:0}
+#next span,#next small,#next .next-t{display:none}
